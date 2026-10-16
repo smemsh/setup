@@ -119,3 +119,13 @@
     - import_tasks: installx.yml
   become: true
   become_user: '{{skel_user}}'
+
+# shut up the annoying systemd motd on [ubuntu] systems we don't control
+- name: hush_future_logins
+  become: true
+  become_user: '{{skel_user}}'
+  file:
+    path: '{{skel_rcfiles_dir}}/.hushlogin'
+    state: touch
+    access_time: preserve
+    modification_time: preserve
